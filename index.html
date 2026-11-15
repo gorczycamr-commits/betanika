@@ -511,6 +511,14 @@
       text-align:center;
       text-transform:uppercase;
     }
+    .google-offer-photo-airport{
+      background:
+        linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.50)),
+        url("lotnisko-kwiatomat-front.jpg") center/cover no-repeat;
+    }
+    .google-offer-photo-airport::after{
+      content:"Terminal C · hala przylotów";
+    }
     .google-offer-copy{
       display:flex;
       flex-direction:column;
@@ -1100,6 +1108,42 @@
     </div>
   </section>
 
+  <section class="google-offer" id="google-lotnisko">
+    <div class="container">
+      <div class="google-offer-card">
+        <div class="google-offer-photo google-offer-photo-airport" role="img" aria-label="Kwiatomat Betanika w Terminalu C, w hali przylotów Katowice Airport"></div>
+
+        <div class="google-offer-copy">
+          <span class="google-offer-kicker">Oferta dla klientów z Google</span>
+          <h2>10% rabatu na bukiet w Terminalu C</h2>
+          <p class="google-offer-intro">
+            Kwiatomat Betaniki znajdziesz w hali przylotów Katowice Airport.
+            Wybierz bukiet, wpisz kod przed płatnością i zapłać 10% mniej.
+          </p>
+
+          <div class="google-offer-code" aria-label="Kod rabatowy LOTNISKO">
+            <span>Kod rabatowy</span>
+            <strong>LOTNISKO</strong>
+          </div>
+
+          <ol class="google-offer-steps">
+            <li><b>1</b><span><strong>Wybierz bukiet</strong><br>Wybierz kompozycję dostępną w kwiatomacie.</span></li>
+            <li><b>2</b><span><strong>Wpisz kod przed płatnością</strong><br>Użyj kodu LOTNISKO podczas zakupu.</span></li>
+            <li><b>3</b><span><strong>Zapłać 10% mniej</strong><br>Sprawdź obniżoną cenę i dokończ płatność.</span></li>
+          </ol>
+
+          <div class="actions" style="justify-content:flex-start">
+            <a class="btn btn-light" href="https://www.google.com/maps?cid=15373567529724644271" target="_blank" rel="noopener">Prowadź mnie do Terminalu C</a>
+          </div>
+
+          <p class="google-offer-note">
+            Kod LOTNISKO obowiązuje na bukiety w kwiatomacie Betanika w Terminalu C, w hali przylotów Katowice Airport.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="location" id="lokalizacja">
     <div class="container location-grid">
       <div class="location-head">
@@ -1219,9 +1263,9 @@
       if(event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
 
-    if(window.location.hash === "#google-siemianowice"){
+    if(["#google-siemianowice", "#google-lotnisko"].includes(window.location.hash)){
       window.addEventListener("load", () => {
-        const offer = document.getElementById("google-siemianowice");
+        const offer = document.querySelector(window.location.hash);
         const previousScrollBehavior = document.documentElement.style.scrollBehavior;
         document.documentElement.style.scrollBehavior = "auto";
         offer?.scrollIntoView({block:"start"});
