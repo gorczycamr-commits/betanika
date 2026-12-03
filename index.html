@@ -54,6 +54,18 @@
           "addressCountry": "PL"
         },
         "openingHours": "Mo-Su 00:00-23:59"
+      },
+      {
+        "@type": "Florist",
+        "name": "Betanika Kwiatomat – Siemianowice Śląskie – Niepodległości",
+        "telephone": "+48 780 717 944",
+        "url": "https://betanika.pl/#niepodleglosci",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ul. Niepodległości 23",
+          "addressLocality": "Siemianowice Śląskie",
+          "addressCountry": "PL"
+        }
       }
     ]
   }
@@ -203,7 +215,7 @@
     }
     .hero-locations{
       display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-columns:repeat(3,minmax(0,1fr));
       gap:16px;
       width:min(960px,100%);
       margin:0 auto;
@@ -605,7 +617,7 @@
     }
     .location-grid{
       display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-columns:repeat(3,minmax(0,1fr));
       gap:20px;
       align-items:stretch;
     }
@@ -633,6 +645,7 @@
       display:flex;
       flex-direction:column;
       overflow:hidden;
+      scroll-margin-top:82px;
       border:1px solid rgba(255,255,255,.12);
       border-radius:26px;
       background:#222;
@@ -921,6 +934,18 @@
           <p class="hero-location-address">Terminal C · hala przylotów</p>
           <span class="hero-location-cta">Zobacz adres i mapę →</span>
         </a>
+
+        <a class="hero-location-card" href="#niepodleglosci">
+          <div class="hero-location-top">
+            <span class="hero-location-type">Nowa lokalizacja</span>
+          </div>
+          <h2>Kwiatomat Siemianowice Śląskie</h2>
+          <p class="hero-location-address">
+            <strong>ul. Niepodległości 23</strong>
+            <span data-opening-notice><br>Otwarcie w <time datetime="2026-12-05">sobotę 5 grudnia</time> wieczorem</span>
+          </p>
+          <span class="hero-location-cta">Zobacz adres i mapę →</span>
+        </a>
       </div>
     </div>
   </header>
@@ -1185,6 +1210,24 @@
           <iframe title="Mapa - Betanika Kwiatomat 24/7, Katowice Airport, Terminal C" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2539.409136272966!2d19.069621299999998!3d50.4707266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47172bb1c62d3c9d%3A0xd559e23733b78baf!2sBetanika%20Kwiatomat%2024%2F7%20Katowice%20Airport%20Pyrzowice!5e0!3m2!1spl!2spl!4v1793291254770!5m2!1spl!2spl"></iframe>
         </div>
       </article>
+
+      <article class="location-card" id="niepodleglosci">
+        <div class="location-copy">
+          <span class="new-location">Nowa lokalizacja</span>
+          <div class="address">
+            <strong>Siemianowice Śląskie</strong><br>
+            ul. Niepodległości 23
+          </div>
+          <p class="open247" data-opening-notice>Otwarcie w <time datetime="2026-12-05">sobotę 5 grudnia</time> wieczorem.</p>
+          <div class="actions" style="justify-content:flex-start">
+            <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Niepodleg%C5%82o%C5%9Bci%2023%2C%20Siemianowice%20%C5%9Al%C4%85skie" target="_blank" rel="noopener">Prowadź mnie</a>
+            <a class="btn btn-ghost" href="tel:+48780717944">780 717 944</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Mapa – Betanika, ul. Niepodległości 23, Siemianowice Śląskie" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Niepodleg%C5%82o%C5%9Bci%2023%2C%20Siemianowice%20%C5%9Al%C4%85skie&amp;output=embed"></iframe>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1262,6 +1305,12 @@
     document.addEventListener("keydown", event => {
       if(event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
+
+    if(Date.now() >= Date.parse("2026-12-06T00:00:00+01:00")){
+      document.querySelectorAll("[data-opening-notice]").forEach(notice => {
+        notice.hidden = true;
+      });
+    }
 
     if(["#google-siemianowice", "#google-lotnisko"].includes(window.location.hash)){
       window.addEventListener("load", () => {
